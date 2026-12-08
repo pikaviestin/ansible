@@ -6,8 +6,8 @@ synapse_ensure_latest: true
 synapse_prerelease: true
 
 matrix_rtc_appservice:
-  as_token: "{{ vault_lk_jwt_as_token }}"
-  hs_token: "{{ vault_lk_jwt_hs_token }}"
+  as_token: "{{ vault_lk_jwt_pikaviestin_as_token }}"
+  hs_token: "{{ vault_lk_jwt_pikaviestin_hs_token }}"
   proxy_url: "{{ matrix_rtc_livekit_service_url }}"
 
 matrix_domain: pikaviestin.fi
