@@ -1,7 +1,8 @@
 # docker.pikaviestin.fi on podman
 
-Status: **cut over 2026-11-14.** Docker is stopped and disabled on the host;
-its containers are kept for an emergency rollback.
+Migrated from docker + traefik on 2026-11-14. Docker (docker-ce, containerd,
+its apt repo and `/var/lib/docker`) was removed from the host on 2026-11-15,
+so there is no docker rollback.
 
 ## Layout
 
@@ -19,51 +20,24 @@ its containers are kept for an emergency rollback.
   | jitsi.pikaviestin.fi | 8083 |
   | jarkkaa.fi | 4000 |
 
-- Mobilizon is still a compose project in `/etc/docker/compose/docker-mobilizon`,
-  run with `docker compose` against `/run/podman/podman.sock`; a
-  `docker-compose.override.yml` publishes it on `127.0.0.1:4000`.
+- Mobilizon is a compose project in `/etc/docker/compose/docker-mobilizon`
+  (its database and uploads live there too), run with `podman compose`.
+  The provider is Debian's `docker-compose` package; a
+  `docker-compose.override.yml` publishes the app on `127.0.0.1:4000`.
 - Authentik's worker has no container socket, so only the embedded outpost works.
 
 ```bash
 ansible-playbook -D playbooks/podman-containers.yml
 ```
 
-## Migration tooling
+## Host notes
 
-- `playbooks/podman-prep.yml` snapshots docker state and backs up appdata and
-  the mobilizon directory to `/opt/podman-migration/<timestamp>/` (root-only,
-  contains secrets). The mobilizon postgres datadir in it was copied live.
-- `playbooks/podman-cutover.yml` pre-pulls images (`--tags prepull`), stops and
-  disables docker, resets the `FORWARD DROP` policy docker leaves behind (it
-  blocks podman container egress under nftables), then runs
-  `playbooks/podman-containers.yml`.
-
-## Rollback
-
-The Ansible docker setup has been removed; rollback restarts the docker
-containers still on the host.
-
-```bash
-systemctl stop caddy authentik authentik-worker authentik-redis cinny element jitsi jitsi-prosody jitsi-jicofo jitsi-jvb
-```
-
-```bash
-DOCKER_HOST=unix:///run/podman/podman.sock docker compose -f /etc/docker/compose/docker-mobilizon/docker-compose.yml down
-```
-
-```bash
-rm /etc/docker/compose/docker-mobilizon/docker-compose.override.yml
-```
-
-```bash
-systemctl enable --now docker.socket docker.service
-```
-
-Traefik's container comes back with docker and needs ports 80/443, so caddy
-must stay stopped.
+- Containers created before docker was removed use `runc` (Debian package);
+  newer ones use podman's default `crun`. Keep `runc` installed until those
+  containers have been recreated.
+- `/etc/docker` now only holds the mobilizon compose project.
 
 ## Follow-ups
 
-- Port mobilizon into `uumas.podman.service` (needs its `.env` secrets in vault).
-- Purge docker-ce and its containers once a rollback is no longer wanted;
-  `docker volume prune` first removes the 133 dangling volumes.
+- Port mobilizon into `uumas.podman.service` (needs its `.env` secrets in vault)
+  and move it out of `/etc/docker`.
