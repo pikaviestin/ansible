@@ -17,3 +17,5 @@ authentik_email_username: 'yllapito@pikaviestin.fi'
 authentik_email_host: 'mailer.n.pikaviestin.fi'
 authentik_email_port: '25'
 authentik_email_use_tls: 'false'
+
+matrix_rtc_enabled: "{{ (matrix_rtc_livekit_url | length > 0) or (matrix_rtc_livekit_service_url | length > 0) }}"

@@ -3,6 +3,12 @@ synapse_monitor_enabled: false
 reverse_proxy_type: none
 
 synapse_ensure_latest: true
+synapse_prerelease: true
+
+matrix_rtc_appservice:
+  as_token: "{{ vault_lk_jwt_as_token }}"
+  hs_token: "{{ vault_lk_jwt_hs_token }}"
+  proxy_url: "{{ matrix_rtc_livekit_service_url }}"
 
 matrix_domain: pikaviestin.fi
 matrix_server_domain: matrix.pikaviestin.fi
@@ -10,6 +16,10 @@ matrix_external_url: https://{{ matrix_server_domain }}
 
 mas_domain: matrix-auth.pikaviestin.fi
 mas_enabled: true
+mas_psql_host: rypale.n.kapsi.fi
+mas_psql_user: matrix_ax_mas
+mas_psql_db: matrix_ax_mas
+mas_psql_pw: "{{ vault_mas_psql_pw }}"
 
 matrix_max_upload_size_mb: 200
 

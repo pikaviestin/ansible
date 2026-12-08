@@ -26,8 +26,13 @@ element_config:
     "feature_pinning": "labs",
     "feature_custom_status": "labs",
     "feature_custom_tags": "labs",
-    "feature_state_counters": "labs"
+    "feature_state_counters": "labs",
+    "feature_group_calls": "{{ matrix_rtc_enabled }}",
+    "feature_video_rooms": "{{ matrix_rtc_enabled }}",
+    "feature_element_call_video_rooms": "{{ matrix_rtc_enabled }}"
   }
+  element_call:
+    use_exclusively: "{{ matrix_rtc_enabled }}"
   default_federate: true
   default_theme: dark
   roomDirectory:

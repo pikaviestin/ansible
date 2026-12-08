@@ -7,3 +7,6 @@ certbot_admin_email: "{{ admin_email }}"
 timezone: Europe/Helsinki
 
 jitsi_domain: jitsi.pikaviestin.fi
+
+matrix_rtc_livekit_url: wss://rtc.matrix.kapsi.fi
+matrix_rtc_livekit_service_url: https://rtc.matrix.kapsi.fi/livekit/jwt/pikaviestin.fi
