@@ -47,6 +47,8 @@ matrix_auto_join_rooms:
   - '#aula:pikaviestin.fi'
   - '#matrix-suomi:kapsi.fi'
 
+synapse_server_notices_enabled: true
+
 #matrix_openidc_providers:
 #  - idp_id: authentik
 #    idp_name: Authentik
