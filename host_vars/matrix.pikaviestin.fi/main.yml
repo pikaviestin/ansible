@@ -48,7 +48,7 @@ matrix_auto_join_rooms:
   - '#matrix-suomi:kapsi.fi'
 
 synapse_server_notices_enabled: true
-synapse_server_notices_display_name: 'Pikaviestin ylläpito'
+synapse_server_notices_display_name: 'Pikaviestin-tiedottaja'
 synapse_server_notices_room_name: 'Ylläpidon tiedotteet / Server notices'
 
 #matrix_openidc_providers:
