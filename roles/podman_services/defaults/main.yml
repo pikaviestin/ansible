@@ -1,7 +1,9 @@
 ---
 
 authentik_log_level: info
-authentik_image: ghcr.io/goauthentik/server:2026.8.4
+# Podman auto-updates patch releases within this tag. Newer release lines can have
+# breaking changes: read the release notes and bump it by hand.
+authentik_image: ghcr.io/goauthentik/server:2026.11
 # Deprecated in favour of Sable
 cinny_image: docker.io/ajbura/cinny:v4.12.6
 element_image: docker.io/vectorim/element-web:latest
