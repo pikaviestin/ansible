@@ -1,0 +1,36 @@
+---
+- name: "Sable: data directory"
+  ansible.builtin.file:
+    path: "{{ container_appdata_dir }}/sable"
+    state: directory
+    mode: "0755"
+
+- name: "Sable: config"
+  ansible.builtin.template:
+    src: sable/config.json
+    dest: "{{ container_appdata_dir }}/sable/config.json"
+    mode: "0644"
+
+- name: "Sable: service"
+  ansible.builtin.include_role:
+    name: uumas.podman.service
+  vars:
+    service_name: sable
+    service_container_image: "{{ sable_image }}"
+    service_container_publish_ports:
+      - name: http
+        container_port: 8080
+        host_address: 127.0.0.1
+        host_port: "{{ sable_http_port }}"
+    service_container_mounts:
+      - type: bind
+        source: "{{ container_appdata_dir }}/sable/config.json"
+        destination: /app/config.json
+        readonly: true
+
+- name: "Sable: vhost"
+  ansible.builtin.include_tasks: vhost.yml
+  vars:
+    podman_vhost_service: sable
+    podman_vhost_port: "{{ sable_http_port }}"
+    podman_vhost_domains: "{{ sable_domains }}"

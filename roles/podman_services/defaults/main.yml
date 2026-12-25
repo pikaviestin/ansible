@@ -2,11 +2,19 @@
 
 authentik_log_level: info
 authentik_image: ghcr.io/goauthentik/server:2026.8.4
+# Deprecated in favour of Sable
 cinny_image: docker.io/ajbura/cinny:v4.12.6
 element_image: docker.io/vectorim/element-web:latest
+# Podman auto-updates patch releases within this tag. Sable has no year-only tag
+# (like 26), so bump it for each new month's release.
+sable_image: git.sable.moe/sableclient/sable-next:26.12
 
 cinny_http_port: 8081
 element_http_port: 8082
+sable_http_port: 8084
+
+sable_domains:
+  - sable.pikaviestin.fi
 
 container_appdata_dir: /opt/docker/appdata
 

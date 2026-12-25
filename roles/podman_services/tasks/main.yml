@@ -11,6 +11,9 @@
 - name: Mobilizon
   ansible.builtin.import_tasks: mobilizon.yml
   tags: [mobilizon]
+- name: Sable
+  ansible.builtin.import_tasks: sable.yml
+  tags: [sable]
 - name: Cleanup retired caddy socket proxies
   ansible.builtin.import_tasks: cleanup.yml
   tags: [cleanup]

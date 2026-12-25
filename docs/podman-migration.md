@@ -8,7 +8,8 @@ so there is no docker rollback.
 
 - `uumas.podman.podman` installs podman; `roles/podman_services` runs each
   service as Quadlet units through `uumas.podman.service`:
-  authentik (+ valkey, worker), cinny, element.
+  authentik (+ valkey, worker), cinny (deprecated, replaced by sable), element,
+  sable.
 - One host caddy (`uumas.general.caddy` / `uumas.general.vhost`) proxies to
   ports published on localhost:
 
@@ -17,6 +18,7 @@ so there is no docker rollback.
   | login.pikaviestin.fi | 9000 |
   | cinny.pikaviestin.fi | 8081 |
   | chat.pikaviestin.fi | 8082 (container listens on 8080: the image's unprivileged nginx can't bind :80 under podman) |
+  | sable.pikaviestin.fi | 8084 |
   | jarkkaa.fi | 4000 |
 
 - Mobilizon is a compose project in `/etc/docker/compose/docker-mobilizon`
