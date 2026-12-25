@@ -8,9 +8,6 @@
 - name: Element
   ansible.builtin.import_tasks: element.yml
   tags: [element]
-- name: Jitsi
-  ansible.builtin.import_tasks: jitsi.yml
-  tags: [jitsi]
 - name: Mobilizon
   ansible.builtin.import_tasks: mobilizon.yml
   tags: [mobilizon]

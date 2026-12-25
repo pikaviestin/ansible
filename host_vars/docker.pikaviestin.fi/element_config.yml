@@ -44,5 +44,3 @@ element_config:
     "https://matrix-client.matrix.org": false
   settingDefaults:
     breadcrumbs: true
-  jitsi:
-    preferredDomain: "{{ jitsi_domain }}"
